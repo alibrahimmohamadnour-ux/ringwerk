@@ -1,0 +1,91 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { getImage } from "astro:assets";
+import { site } from "../data/site";
+import ogSource from "../assets/images/hero-kapuze-spot.webp";
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: Record<string, unknown>;
+}
+
+const { title, description, schema } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// Vorschaubild für Links in Messengern/sozialen Netzwerken (Verhältnis 1,91:1; Original ist 1080 px breit)
+const og = await getImage({ src: ogSource, width: 1080, height: 567, fit: "cover", position: "top", format: "jpg", quality: 80 });
+const ogUrl = new URL(og.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Fiktiver Club: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0E0E0F" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="RINGWERK Boxgym (Beispielprojekt)" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content={String(og.attributes.width)} />
+    <meta property="og:image:height" content={String(og.attributes.height)} />
+    <meta property="og:image:alt" content="Person mit Kapuze und roten Boxhandschuhen im Lichtkegel" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <div class="demo-bar" role="note">
+      <span class="demo-bar__dot" aria-hidden="true"></span>
+      {site.disclaimer}
+    </div>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/motion.ts";
+    </script>
+  </body>
+</html>
+
+<style>
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.4rem var(--gutter);
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .demo-bar__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--signal-strong);
+  }
+</style>

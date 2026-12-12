@@ -1,0 +1,343 @@
+/* =========================================================
+   RINGWERK – Designsystem (Beispielprojekt)
+   Farben, Schriften, Grundelemente
+   ========================================================= */
+
+/* ---------- Schriften (lokal, keine Anfrage an Google) ---------- */
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Variablen ---------- */
+:root {
+  --ink: #0e0e0f;
+  --surface: #17171a;
+  --line: #2a2a2f;
+  --bone: #f2efe9;
+  --mute: #9a9aa1;
+  --signal: #e5322d;
+  /* Gleicher Farbton, minimal dunkler: weißer Text erreicht so 5:1 (WCAG AA) */
+  --signal-strong: #d02a25;
+
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Consolas", "Menlo", monospace;
+
+  --container: 1200px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --radius: 4px;
+  --section-y: clamp(4rem, 9vw, 7rem);
+  --header-h: 64px;
+}
+
+/* ---------- Basis ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Feine Körnung über dem Hintergrund */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.75rem, 8vw, 6rem);
+}
+h2 {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+}
+
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bone);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  background: var(--bone);
+  color: var(--ink);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+.section--alt {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.section-head {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+.section-head p {
+  color: var(--mute);
+  font-size: 1.125rem;
+}
+
+.grid {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+.grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.grid--5 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+.lead {
+  font-size: clamp(1.125rem, 2vw, 1.3rem);
+  color: var(--bone);
+}
+.muted {
+  color: var(--mute);
+}
+.accent {
+  color: var(--signal);
+}
+
+/* ---------- Tape: kleine Abschnittsmarke ---------- */
+.tape {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.6rem 0.25rem;
+  background: var(--signal-strong);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1.1875rem; /* 19px fett = "großer Text" nach WCAG */
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.btn--primary {
+  background: var(--signal-strong);
+  color: #fff;
+  box-shadow: 0 0 0 0 rgba(229, 50, 45, 0);
+}
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -8px rgba(229, 50, 45, 0.7);
+}
+.btn--primary:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--bone);
+  border-color: var(--line);
+}
+.btn--ghost:hover {
+  border-color: var(--bone);
+}
+.btn--sm {
+  min-height: 40px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--signal);
+  padding-bottom: 2px;
+}
+.link-arrow:hover {
+  color: #fff;
+}
+
+/* ---------- Platzhalter sichtbar markieren ---------- */
+.ph {
+  color: var(--mute);
+  text-decoration: underline dashed var(--mute);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.ph-note {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border: 1px dashed var(--line);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius);
+}
+
+/* ---------- Karten ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+.section--alt .card {
+  background: var(--ink);
+}
+
+/* ---------- Fotos ---------- */
+.photo {
+  display: block;
+  overflow: hidden;
+  background: var(--surface);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Bewegung: Einblenden beim Scrollen ---------- */
+/* .reveal wird nur per JavaScript gesetzt – und nur bei Elementen unterhalb des sichtbaren Bereichs */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Bewegung reduzieren ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

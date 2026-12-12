@@ -1,0 +1,428 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Ropes from "../components/Ropes.astro";
+import Scorecard from "../components/Scorecard.astro";
+import TrainerCard from "../components/TrainerCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Photo from "../components/Photo.astro";
+import bagImg from "../assets/images/sandsack-schlag.webp";
+import ringImg from "../assets/images/ring-spot.webp";
+import { site, schedule, days, plans, gymSchema } from "../data/site";
+
+const title = "Boxen in Köln für Anfänger | RINGWERK Boxgym (Beispielprojekt)";
+const description =
+  "RINGWERK ist ein fiktives Boxgym in Köln: Probetraining für Einsteiger, Frauen, Jugend und Fitnessboxen. Beispielprojekt – alle Angaben sind Platzhalter.";
+const schema = gymSchema;
+
+const reasons = [
+  {
+    title: "Für Einsteiger und Fortgeschrittene",
+    text: "Du startest dort, wo du stehst. Grundlagen und Sparring laufen in getrennten Gruppen.",
+  },
+  {
+    title: "Feste Gruppen, klare Abläufe",
+    text: "Jede Einheit folgt einem Plan: Aufwärmen, Technik, Partnerarbeit, Abschluss.",
+  },
+  {
+    title: "Trainer, die korrigieren statt nur zuzusehen",
+    text: "Kleine Gruppen, damit Haltung, Deckung und Schlagtechnik wirklich besprochen werden.",
+  },
+];
+
+const audiences = [
+  { title: "Einsteiger", text: "Grundlagen ohne Druck – Stand, Deckung, erste Kombinationen." },
+  { title: "Frauen", text: "Eigene Gruppe für alle, die lieber unter Frauen trainieren." },
+  { title: "Jugend", text: "Technik, Fairness und Kondition für Jugendliche in eigenen Kursen." },
+  { title: "Fitnessboxen", text: "Boxtraining für Ausdauer und Kraft – ganz ohne Kontakt." },
+  { title: "Wettkampf", text: "Für Fortgeschrittene, die gezielt auf Kämpfe hinarbeiten wollen." },
+];
+
+const trainers = [1, 2, 3];
+
+const faqs = [
+  {
+    q: "Was muss ich mitbringen?",
+    a: "Sportkleidung, saubere Hallenschuhe, ein Handtuch und etwas zu trinken. Handschuhe und Bandagen kannst du [Beispiel: leihen].",
+  },
+  {
+    q: "Brauche ich Vorkenntnisse?",
+    a: "Nein. Die Einsteigergruppe beginnt bei null. Du lernst zuerst Stand, Deckung und Beinarbeit.",
+  },
+  {
+    q: "Wie läuft die erste Stunde ab?",
+    a: "Kurzes Kennenlernen, gemeinsames Aufwärmen, dann Technik in kleinen Schritten. Sparring gibt es im Probetraining nicht.",
+  },
+  {
+    q: "Wie melde ich mich an?",
+    a: "Über das Formular auf der Seite Probetraining. Du wählst einen Wunschtermin, wir bestätigen ihn dir.",
+  },
+];
+
+// Wochenvorschau: Einheiten pro Tag
+const week = days.map((day) => ({ day, sessions: schedule.filter((s) => s.day === day) }));
+---
+
+<Base title={title} description={description} schema={schema}>
+  <Hero />
+
+  <!-- Drei Gründe -->
+  <section class="section" aria-labelledby="gruende-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tape">Warum RINGWERK</span>
+        <h2 id="gruende-title">Drei Gründe für deine erste Runde.</h2>
+      </div>
+      <ol class="grid grid--3 reasons">
+        {
+          reasons.map((r, i) => (
+            <li class="card reason">
+              <span class="reason__num" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <h3>{r.title}</h3>
+              <p class="muted">{r.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Statement mit Foto -->
+  <section class="statement" aria-labelledby="statement-title">
+    <div class="statement__media">
+      <Photo
+        src={bagImg}
+        alt="Boxhandschuh trifft einen roten Sandsack, Staub fliegt auf"
+        widths={[480, 736]}
+        sizes="(min-width: 860px) 50vw, 100vw"
+        position="center 55%"
+      />
+    </div>
+    <div class="statement__text">
+      <span class="tape">Unser Prinzip</span>
+      <h2 id="statement-title">Boxen mit Plan.</h2>
+      <p class="lead muted">
+        Jede Einheit hat ein Ziel. Jeder Schlag hat eine Technik dahinter. Du weißt immer, woran du gerade arbeitest –
+        und warum.
+      </p>
+      <a class="link-arrow" href="/trainer">So trainieren wir →</a>
+    </div>
+  </section>
+
+  <Ropes />
+
+  <!-- Für wen -->
+  <section class="section" aria-labelledby="zielgruppen-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tape">Für wen?</span>
+        <h2 id="zielgruppen-title">Eine Gruppe für jedes Level.</h2>
+      </div>
+      <ul class="grid grid--5 audiences">
+        {
+          audiences.map((a) => (
+            <li class="card audience">
+              <h3>{a.title}</h3>
+              <p class="muted">{a.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Trainer -->
+  <section class="section section--alt" aria-labelledby="trainer-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tape">Trainer-Team (Platzhalter)</span>
+        <h2 id="trainer-title">Die Leute an deiner Seite.</h2>
+        <p>Hier stellen sich später die echten Trainer vor.</p>
+      </div>
+      <ul class="grid grid--3 trainers">
+        {trainers.map((n) => <TrainerCard n={n} />)}
+      </ul>
+      <p class="section-link"><a class="link-arrow" href="/trainer">Zum Trainer-Team →</a></p>
+    </div>
+  </section>
+
+  <!-- Trainingsplan-Vorschau -->
+  <section class="section" aria-labelledby="plan-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tape">Trainingsplan</span>
+        <h2 id="plan-title">Deine Woche im Ring.</h2>
+        <p>Alle Zeiten sind Beispielwerte.</p>
+      </div>
+      <div class="week" role="region" aria-label="Wochenübersicht, horizontal scrollbar" tabindex="0">
+        <ul class="week__list">
+          {
+            week.map((d) => (
+              <li class="week__day">
+                <h3 class="week__name">{d.day}</h3>
+                <ul class="week__sessions">
+                  {d.sessions.map((s) => (
+                    <li>
+                      <span class="week__time">{s.time}</span>
+                      <span class="week__title">{s.title}</span>
+                      <span class="week__group">{s.group}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="section-link"><a class="link-arrow" href="/trainingsplan">Ganzen Trainingsplan ansehen →</a></p>
+    </div>
+  </section>
+
+  <Ropes />
+
+  <!-- Preise-Vorschau -->
+  <section class="section" aria-labelledby="preise-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tape">Preise</span>
+        <h2 id="preise-title">Klare Preise. Keine Tricks.</h2>
+        <p>Alle Preise sind Beispielwerte.</p>
+      </div>
+      <div class="grid grid--3">
+        {plans.map((p, i) => <Scorecard plan={p} index={i} />)}
+      </div>
+      <p class="section-link"><a class="link-arrow" href="/preise">Alle Preise und Details →</a></p>
+    </div>
+  </section>
+
+  <!-- Das Gym -->
+  <section class="section section--alt" aria-labelledby="gym-title">
+    <div class="container gym">
+      <Photo
+        class="gym__photo"
+        src={ringImg}
+        alt="Leerer Boxring im Scheinwerferlicht mit roter und blauer Ecke"
+        widths={[480, 683]}
+        sizes="(min-width: 860px) 50vw, 100vw"
+        position="center 72%"
+      />
+      <div>
+        <span class="tape">Das Gym</span>
+        <h2 id="gym-title">Ein Ring. Viel Platz. Kein Schnickschnack.</h2>
+        <p class="muted">
+          <span class="ph">[Platzhalter]</span> Ein Boxring, eine Reihe Sandsäcke und genug Fläche für Partnerübungen.
+        </p>
+        <p class="muted">
+          <span class="ph">[Platzhalter]</span> Umkleiden mit Duschen, Leihhandschuhe für die ersten Stunden.
+        </p>
+        <p class="muted">
+          <span class="ph">[Platzhalter]</span> Gut erreichbar in <span class="ph">{site.address}</span>, Köln.
+        </p>
+        <a class="link-arrow" href="/das-gym">Mehr über das Gym →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container faq">
+      <div class="section-head">
+        <span class="tape">FAQ</span>
+        <h2 id="faq-title">Bevor du kommst.</h2>
+      </div>
+      <div class="faq__list">
+        {
+          faqs.map((f) => (
+            <details class="faq__item">
+              <summary>{f.q}</summary>
+              <p class="muted">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Abschluss-CTA -->
+  <CtaBand />
+</Base>
+
+<style>
+  /* Listen ohne Aufzählungszeichen */
+  .reasons,
+  .audiences,
+  :global(.trainers),
+  .week__list,
+  .week__sessions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .section-link {
+    margin: 2rem 0 0;
+  }
+
+  /* Gründe */
+  .reason__num {
+    display: block;
+    margin-bottom: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--signal);
+  }
+  .reason p,
+  .audience p {
+    margin: 0;
+  }
+
+  /* Zielgruppen */
+  .audience {
+    border-left: 3px solid var(--signal);
+  }
+  .audience h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Wochenvorschau: Karten, auf kleinen Bildschirmen innerhalb des Containers scrollbar */
+  .week {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+    border-radius: var(--radius);
+  }
+  .week__list {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(170px, 1fr));
+    gap: 0.75rem;
+  }
+  .week__day {
+    scroll-snap-align: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem;
+    transition: border-color 0.15s;
+  }
+  .week__day:hover {
+    border-color: var(--signal);
+  }
+  .week__name {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .week__sessions {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .week__sessions li {
+    display: grid;
+    line-height: 1.3;
+  }
+  .week__time {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+  }
+  .week__title {
+    font-weight: 600;
+  }
+  .week__group {
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+
+  /* Gym */
+  .gym {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  /* FAQ */
+  .faq__list {
+    max-width: 52rem;
+    border-top: 1px solid var(--line);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq__item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__item summary::after {
+    content: "+";
+    flex: none;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--signal);
+    transition: transform 0.2s;
+  }
+  .faq__item[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .faq__item p {
+    padding-bottom: 1.25rem;
+    margin: 0;
+    max-width: 44rem;
+  }
+
+  :global(.gym__photo) {
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  /* Statement-Band */
+  .statement {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+  .statement__media {
+    min-height: 420px;
+  }
+  .statement__media :global(.photo) {
+    height: 100%;
+  }
+  .statement__text {
+    align-self: center;
+    padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
+    max-width: 36rem;
+  }
+  .statement__text h2 {
+    font-size: clamp(2.75rem, 6vw, 5rem);
+  }
+
+  @media (max-width: 860px) {
+    .gym,
+    .statement {
+      grid-template-columns: 1fr;
+    }
+    .statement__media {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

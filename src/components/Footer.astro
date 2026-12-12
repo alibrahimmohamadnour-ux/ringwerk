@@ -1,0 +1,104 @@
+---
+import Logo from "./Logo.astro";
+import { nav, site } from "../data/site";
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo width={170} />
+      <p class="footer__tagline">{site.tagline}</p>
+      <p class="muted">
+        {site.fullName} · <span class="ph">{site.address}</span>, {site.city}
+      </p>
+      <a class="btn btn--primary btn--sm" href="/probetraining">Probetraining buchen</a>
+    </div>
+
+    <nav aria-label="Seiten">
+      <h2 class="footer__title">Seiten</h2>
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Rechtliches">
+      <h2 class="footer__title">Rechtliches</h2>
+      <ul>
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container footer__bottom">
+    <p class="footer__disclaimer">
+      <strong>{site.disclaimer}</strong>
+      <span>Keine echten Personen, Preise oder Zeiten. Diese Website dient nur als Demo.</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .footer__grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  .footer__tagline {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+  .footer__title {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  ul a {
+    text-decoration: none;
+  }
+  ul a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-underline-offset: 4px;
+  }
+  .footer__bottom {
+    margin-top: 3rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .footer__disclaimer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--mute);
+  }
+  .footer__disclaimer strong {
+    color: var(--bone);
+  }
+
+  @media (max-width: 760px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

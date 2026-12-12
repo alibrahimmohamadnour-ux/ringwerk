@@ -1,0 +1,8 @@
+# Beispielprojekt – fiktiver Boxclub.
+# Crawling ist erlaubt, damit Suchmaschinen das "noindex" auf jeder Seite lesen
+# und die Seiten NICHT in die Ergebnisse aufnehmen.
+# Für ein echtes Gym: "noindex" in src/layouts/Base.astro entfernen.
+User-agent: *
+Allow: /
+
+Sitemap: https://ringwerk.example/sitemap.xml

@@ -1,0 +1,241 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { schedule, days, type Group } from "../data/site";
+import headImg from "../assets/images/sandsack-riss.webp";
+
+const title = "Trainingsplan Boxen Köln | RINGWERK Boxgym (Beispielprojekt)";
+const description =
+  "Wöchentlicher Trainingsplan des fiktiven Boxgyms RINGWERK in Köln: Kurse für Einsteiger, Frauen, Jugend, Fitnessboxen und Fortgeschrittene. Beispielzeiten.";
+
+const groups: { id: Group; text: string }[] = [
+  { id: "Einsteiger", text: "Ohne Vorkenntnisse. Stand, Deckung, erste Kombinationen." },
+  { id: "Frauen", text: "Eigene Gruppe, gleiche Inhalte wie die Grundlagen." },
+  { id: "Jugend", text: "Für Jugendliche, mit Fokus auf Technik und Fairness." },
+  { id: "Fitnessboxen", text: "Boxtraining für Ausdauer und Kraft, ohne Kontakt." },
+  { id: "Fortgeschrittene", text: "Technik und Sparring – nach Absprache mit dem Trainer." },
+];
+
+const week = days.map((day) => ({ day, sessions: schedule.filter((s) => s.day === day) }));
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    tape="Trainingsplan"
+    heading="Trainingsplan: Boxen in Köln, Woche für Woche."
+    lead="Alle Zeiten sind Beispielwerte. Für dein Probetraining eignen sich die Einsteiger-Kurse am besten."
+    image={headImg}
+    imageAlt="Silberner Boxhandschuh reißt einen roten Sandsack auf"
+    imagePosition="center 50%"
+  />
+
+  <section class="section" aria-labelledby="woche-title">
+    <div class="container">
+      <h2 id="woche-title" class="visually-hidden">Wochenplan</h2>
+
+      <!-- Filter: erscheinen erst mit JavaScript; ohne JS ist der ganze Plan sichtbar -->
+      <div class="filters" role="group" aria-label="Kurse filtern" hidden>
+        <button type="button" class="filter" aria-pressed="true" data-filter="Alle">Alle</button>
+        {
+          groups.map((g) => (
+            <button type="button" class="filter" aria-pressed="false" data-filter={g.id}>
+              {g.id}
+            </button>
+          ))
+        }
+      </div>
+      <p class="filter-status visually-hidden" aria-live="polite"></p>
+
+      <ul class="plan">
+        {
+          week.map((d) => (
+            <li class="plan__day">
+              <h3 class="plan__name">{d.day}</h3>
+              <ul class="plan__sessions">
+                {d.sessions.map((s) => (
+                  <li class="plan__session" data-group={s.group}>
+                    <span class="plan__time">{s.time}</span>
+                    <span class="plan__title">{s.title}</span>
+                    <span class="plan__group">{s.group}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+        <li class="plan__day plan__day--closed">
+          <h3 class="plan__name">Sonntag</h3>
+          <p class="plan__empty">Ruhetag</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="gruppen-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tape">Gruppen</span>
+        <h2 id="gruppen-title">Welcher Kurs passt zu dir?</h2>
+      </div>
+      <dl class="groups">
+        {
+          groups.map((g) => (
+            <div class="card">
+              <dt>{g.id}</dt>
+              <dd class="muted">{g.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand heading="Einen Termin gefunden?" text="Wähle ihn im Formular aus – wir melden uns zur Bestätigung." />
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>(".filters");
+  const status = document.querySelector<HTMLElement>(".filter-status");
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter"));
+  const sessions = Array.from(document.querySelectorAll<HTMLElement>(".plan__session"));
+
+  if (bar) bar.hidden = false;
+
+  function apply(filter: string) {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+    let count = 0;
+    sessions.forEach((s) => {
+      const show = filter === "Alle" || s.dataset.group === filter;
+      s.hidden = !show;
+      if (show) count++;
+    });
+    // Tage ohne passenden Kurs ausblenden (auch den Ruhetag), damit die Liste kurz bleibt
+    document.querySelectorAll<HTMLElement>(".plan__day").forEach((day) => {
+      const visible = day.querySelectorAll(".plan__session:not([hidden])").length;
+      day.hidden = filter !== "Alle" && visible === 0;
+    });
+    if (status) status.textContent = `${count} ${count === 1 ? "Kurs" : "Kurse"} angezeigt (${filter}).`;
+  }
+
+  buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter ?? "Alle")));
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .filters[hidden] {
+    display: none;
+  }
+  .filter {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--bone);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .filter:hover {
+    border-color: var(--bone);
+  }
+  .filter[aria-pressed="true"] {
+    background: var(--signal-strong);
+    border-color: var(--signal-strong);
+    color: #fff;
+  }
+
+  .plan,
+  .plan__sessions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .plan {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .plan__day {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem;
+    transition: border-color 0.15s, opacity 0.15s;
+  }
+  .plan__day:hover {
+    border-color: var(--signal);
+  }
+  .plan__day[hidden] {
+    display: none;
+  }
+  .plan__day--closed {
+    opacity: 0.55;
+  }
+  .plan__name {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .plan__sessions {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .plan__session {
+    display: grid;
+    line-height: 1.3;
+    padding-left: 0.6rem;
+    border-left: 2px solid var(--signal);
+  }
+  .plan__session[hidden] {
+    display: none;
+  }
+  .plan__time {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+  }
+  .plan__title {
+    font-weight: 600;
+  }
+  .plan__group {
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+  .plan__empty {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--mute);
+  }
+
+  .groups {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+  .groups dt {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .groups dd {
+    margin: 0;
+  }
+
+  /* Tablet: zwei Spalten, Handy: eine Spalte – keine breite Tabelle */
+  @media (max-width: 1100px) {
+    .plan {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    }
+  }
+</style>

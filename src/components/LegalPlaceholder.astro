@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  heading: string;
+  title: string;
+  description: string;
+}
+const { heading, title, description } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <section class="section">
+    <div class="container legal">
+      <span class="tape">Platzhalter</span>
+      <h1>{heading}</h1>
+      <div class="legal__notice" role="note">
+        <p>
+          <strong>Beispielprojekt – diese Seite ist ein Platzhalter.</strong>{" "}
+          Vor einem echten Einsatz erstellen Sie Impressum und Datenschutzerklärung rechtssicher.
+        </p>
+      </div>
+      <slot />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal {
+    max-width: 52rem;
+  }
+  .legal__notice {
+    margin: 1.5rem 0 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px dashed var(--signal);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .legal__notice p {
+    margin: 0;
+  }
+  .legal :global(h2) {
+    font-size: 1.75rem;
+    margin-top: 2rem;
+  }
+</style>

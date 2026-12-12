@@ -1,0 +1,134 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Photo from "../components/Photo.astro";
+import headImg from "../assets/images/arena-ring.webp";
+import ringImg from "../assets/images/ring-spot.webp";
+
+const title = "Das Gym – Boxhalle in Köln | RINGWERK (Beispielprojekt)";
+const description =
+  "So sieht es im fiktiven Boxgym RINGWERK in Köln aus: Ring, Sandsäcke, Umkleiden und Hallenregeln. Beispielprojekt mit Platzhaltertexten.";
+
+const equipment = ["Boxring", "Sandsäcke", "Freie Trainingsfläche", "Umkleiden mit Duschen", "Leihhandschuhe und Bandagen"];
+
+const rules = [
+  "Hallenschuhe in der Halle, Straßenschuhe bleiben in der Umkleide.",
+  "Bandagen und eigenes Handtuch bei jedem Training.",
+  "Pünktlich sein – das Aufwärmen gehört dazu.",
+  "Sparring nur nach Freigabe durch den Trainer.",
+  "Respekt im Ring und außerhalb. Wer verliert, bedankt sich trotzdem.",
+];
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    tape="Das Gym"
+    heading="Das Gym: ein Ring, viel Platz, kein Schnickschnack."
+    lead="Platzhalter: Hier steht später die kurze Geschichte des echten Gyms."
+    image={headImg}
+    imageAlt="Leerer Boxring unter hellen Hallenscheinwerfern"
+    imagePosition="center 60%"
+  />
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="container story">
+      <Photo
+        class="story__photo"
+        src={ringImg}
+        alt="Leerer Boxring im Scheinwerferlicht mit roter und blauer Ecke"
+        widths={[480, 683]}
+        sizes="(min-width: 860px) 50vw, 100vw"
+        position="center 70%"
+      />
+      <div>
+        <h2 id="story-title">Unsere Geschichte.</h2>
+        <p class="muted">
+          <span class="ph">[Platzhalter]</span> Wie das Gym entstanden ist, wer es gegründet hat und was es besonders macht.
+        </p>
+        <p class="muted">
+          <span class="ph">[Platzhalter]</span> Wofür das Gym steht: Technik, Respekt und ein Training, in dem jeder seinen Platz findet.
+        </p>
+        <h3>Ausstattung</h3>
+        <ul class="chips">
+          {equipment.map((e) => <li>{e}</li>)}
+        </ul>
+        <p class="ph-note">Ausstattung: Beispiel</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="regeln-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tape">Hallenregeln</span>
+        <h2 id="regeln-title">Fünf Regeln für alle.</h2>
+      </div>
+      <ol class="rules">
+        {rules.map((r) => <li>{r}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand heading="Schau es dir selbst an." />
+</Base>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  :global(.story__photo) {
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .story h3 {
+    margin-top: 2rem;
+  }
+  .chips {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chips li {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+  }
+  .rules {
+    list-style: none;
+    counter-reset: rule;
+    margin: 0;
+    padding: 0;
+    max-width: 52rem;
+    border-top: 1px solid var(--line);
+  }
+  .rules li {
+    counter-increment: rule;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.125rem;
+  }
+  .rules li::before {
+    content: counter(rule, decimal-leading-zero);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--signal);
+  }
+  @media (max-width: 860px) {
+    .story {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

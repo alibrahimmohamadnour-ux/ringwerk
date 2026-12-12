@@ -1,0 +1,157 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { site, gymSchema } from "../data/site";
+
+const title = "Kontakt & Anfahrt | RINGWERK Boxgym Köln (Beispielprojekt)";
+const description =
+  "Kontakt zum fiktiven Boxgym RINGWERK in Köln: Adresse, Telefon, E-Mail und Öffnungszeiten als Platzhalter. Beispielprojekt.";
+
+const hours = [
+  { d: "Montag – Freitag", t: "17:00 – 21:00" },
+  { d: "Samstag", t: "10:00 – 13:00" },
+  { d: "Sonntag", t: "geschlossen" },
+];
+---
+
+<Base title={title} description={description} schema={gymSchema}>
+  <PageHead
+    tape="Kontakt"
+    heading="Kontakt und Anfahrt in Köln."
+    lead="Fragen vorab? Schreib uns oder ruf an. Für ein Probetraining nutze am besten das Formular."
+  >
+    <a class="btn btn--primary" href="/probetraining">Probetraining buchen</a>
+  </PageHead>
+
+  <section class="section" aria-labelledby="daten-title">
+    <div class="container contact">
+      <div class="card">
+        <h2 id="daten-title" class="contact__title">So erreichst du uns</h2>
+        <dl class="contact__list">
+          <div>
+            <dt>Adresse</dt>
+            <dd>
+              {site.fullName}<br />
+              <span class="ph">{site.address}</span><br />
+              <span class="ph">{site.postalCode}</span> {site.city}
+            </dd>
+          </div>
+          <div>
+            <dt>Telefon</dt>
+            <dd class="ph">{site.phone}</dd>
+          </div>
+          <div>
+            <dt>E-Mail</dt>
+            <dd class="ph">{site.email}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2 class="contact__title">Öffnungszeiten <span class="ph-note">Beispiel</span></h2>
+        <dl class="contact__list">
+          {
+            hours.map((h) => (
+              <div>
+                <dt>{h.d}</dt>
+                <dd>{h.t}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="map" role="note">
+        <svg viewBox="0 0 400 220" aria-hidden="true">
+          <rect width="400" height="220" fill="#17171A"></rect>
+          <g stroke="#2A2A2F" stroke-width="10" fill="none">
+            <path d="M0 150 L400 90"></path>
+            <path d="M120 0 L170 220"></path>
+            <path d="M280 0 L300 220"></path>
+          </g>
+          <circle cx="208" cy="122" r="12" fill="#E5322D"></circle>
+          <circle cx="208" cy="122" r="24" fill="none" stroke="#E5322D" stroke-width="2" opacity=".5"></circle>
+        </svg>
+        <p>
+          <strong>Keine eingebettete Karte.</strong>
+          Eine Google-Karte würde Cookies setzen und Daten an einen fremden Server senden. In einer echten Version
+          käme hier ein Link zur Route oder eine Karte mit Einwilligung hin.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .contact__title {
+    font-size: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .contact__list {
+    margin: 0;
+  }
+  .contact__list div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .contact__list dt {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mute);
+    padding-top: 0.15rem;
+  }
+  .contact__list dd {
+    margin: 0;
+  }
+  .map {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .map svg {
+    width: 100%;
+    height: auto;
+  }
+  .map p {
+    margin: 0;
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    color: var(--mute);
+  }
+  .map strong {
+    display: block;
+    color: var(--bone);
+    margin-bottom: 0.25rem;
+  }
+  @media (max-width: 760px) {
+    .contact,
+    .map {
+      grid-template-columns: 1fr;
+    }
+    .map p {
+      padding: 0 1.25rem 1.25rem;
+    }
+    .contact__list div {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>

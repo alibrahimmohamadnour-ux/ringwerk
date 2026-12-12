@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Seite nicht gefunden | RINGWERK Boxgym Köln (Beispielprojekt)"
+  description="Diese Seite gibt es beim fiktiven Boxgym RINGWERK in Köln nicht. Zurück zur Startseite oder direkt zum Probetraining."
+>
+  <section class="section">
+    <div class="container lost">
+      <p class="lost__code" aria-hidden="true">404</p>
+      <h1>Daneben. Diese Seite gibt es nicht.</h1>
+      <p class="lead muted">Kein Problem – zurück in die Ecke und neu ansetzen.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/probetraining">Probetraining buchen</a>
+        <a class="btn btn--ghost" href="/">Zur Startseite</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    max-width: 46rem;
+  }
+  .lost__code {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 20vw, 12rem);
+    line-height: 1;
+    color: var(--signal);
+  }
+  .lost h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+  }
+</style>

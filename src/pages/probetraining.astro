@@ -1,0 +1,306 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { schedule } from "../data/site";
+import headImg from "../assets/images/handschuhe-wand.webp";
+
+const title = "Probetraining Boxen in Köln | RINGWERK (Beispielprojekt)";
+const description =
+  "Probetraining im fiktiven Boxgym RINGWERK in Köln: So läuft die erste Stunde, was du mitbringen solltest und Demo-Anmeldung. Beispielprojekt.";
+
+const steps = [
+  { title: "Wunschtermin aussuchen", text: "Wähle unten eine Einheit aus dem Trainingsplan, die zu dir passt." },
+  { title: "Wir bestätigen dir den Termin", text: "Du bekommst eine kurze Rückmeldung per E-Mail oder Telefon." },
+  { title: "Vorbeikommen, wir zeigen dir alles", text: "Komm 10 Minuten früher. Wir zeigen dir Umkleide, Halle und Ablauf." },
+];
+
+const bring = ["Sportkleidung", "Saubere Hallenschuhe", "Handtuch", "Etwas zu trinken"];
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    tape="Probetraining"
+    heading="Probetraining bei RINGWERK: So läuft deine erste Stunde."
+    lead="Keine Vorkenntnisse nötig. Du trainierst in einer normalen Gruppe mit – nur ohne Sparring."
+    image={headImg}
+    imageAlt="Rote Boxhandschuhe hängen an einem Haken vor einer dunklen Wand, daneben eine rote Wand"
+    imagePosition="center 30%"
+  >
+    <a class="btn btn--primary" href="#anmeldung">Zum Formular</a>
+  </PageHead>
+
+  <!-- Drei Schritte -->
+  <section class="section" aria-labelledby="schritte-title">
+    <div class="container">
+      <h2 id="schritte-title">In drei Schritten zum ersten Training.</h2>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li class="card step">
+              <span class="step__num" aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p class="muted">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Mitbringen + Formular -->
+  <section class="section section--alt" id="anmeldung" aria-labelledby="form-title">
+    <div class="container signup">
+      <div>
+        <span class="tape">Das brauchst du</span>
+        <h2>Was du mitbringen solltest.</h2>
+        <ul class="checklist">
+          {bring.map((b) => <li>{b}</li>)}
+          <li>Handschuhe und Bandagen <span class="ph">[Beispiel: kannst du leihen]</span>.</li>
+        </ul>
+        <p class="muted">
+          Das Probetraining ist <span class="ph">[Beispiel: kostenlos]</span>. Bitte iss zwei Stunden vorher nichts Schweres.
+        </p>
+      </div>
+
+      <div class="card form-card">
+        <h2 id="form-title" class="form-card__title">Probetraining anfragen</h2>
+        <p class="form-note" role="note">
+          <strong>Demo-Formular:</strong> Es werden keine Daten gesendet oder gespeichert.
+        </p>
+
+        <!-- method="dialog": Absenden verlässt die Seite nie, auch ohne JavaScript -->
+        <form class="demo-form" method="dialog" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+            <p class="field__error" id="f-name-err" hidden>Bitte gib deinen Namen ein.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-contact">E-Mail oder Telefon</label>
+            <input id="f-contact" name="contact" type="text" autocomplete="email" required />
+            <p class="field__error" id="f-contact-err" hidden>Bitte gib eine E-Mail-Adresse oder Telefonnummer ein.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-slot">Wunschtermin <span class="muted">(Beispielzeiten)</span></label>
+            <select id="f-slot" name="slot" required>
+              <option value="">Bitte wählen …</option>
+              {
+                schedule.map((s) => (
+                  <option value={`${s.day} ${s.time}`}>
+                    {s.day}, {s.time} · {s.title}
+                  </option>
+                ))
+              }
+            </select>
+            <p class="field__error" id="f-slot-err" hidden>Bitte wähle einen Termin.</p>
+          </div>
+
+          <div class="field field--check">
+            <input id="f-privacy" name="privacy" type="checkbox" required />
+            <label for="f-privacy">
+              Ich habe die <a href="/datenschutz">Datenschutzhinweise</a> gelesen und bin einverstanden.
+            </label>
+            <p class="field__error" id="f-privacy-err" hidden>Bitte bestätige die Datenschutzhinweise.</p>
+          </div>
+
+          <button class="btn btn--primary form-submit" type="submit">Probetraining anfragen</button>
+
+          <div class="form-success" role="status" aria-live="polite" tabindex="-1" hidden>
+            <strong>Demo – es wurde nichts gesendet.</strong>
+            <span>In einer echten Version würde das Gym dir jetzt den Termin bestätigen.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(".demo-form");
+  const success = form?.querySelector<HTMLElement>(".form-success");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let firstInvalid: HTMLElement | null = null;
+
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select").forEach((el) => {
+      const err = document.getElementById(`${el.id}-err`);
+      const valid = el instanceof HTMLInputElement && el.type === "checkbox" ? el.checked : el.value.trim() !== "";
+      el.setAttribute("aria-invalid", String(!valid));
+      if (err) {
+        err.hidden = valid;
+        if (!valid) el.setAttribute("aria-describedby", err.id);
+        else el.removeAttribute("aria-describedby");
+      }
+      if (!valid && !firstInvalid) firstInvalid = el;
+    });
+
+    if (firstInvalid) {
+      (firstInvalid as HTMLElement).focus();
+      if (success) success.hidden = true;
+      return;
+    }
+
+    // Nichts wird gesendet: Formular leeren, Hinweis zeigen
+    form.reset();
+    if (success) {
+      success.hidden = false;
+      success.focus?.();
+    }
+  });
+</script>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    counter-reset: none;
+  }
+  .step__num {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    border: 2px solid var(--signal);
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+  .step p {
+    margin: 0;
+  }
+
+  .signup {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .checklist {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .checklist li {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 1.1rem;
+    height: 0.6rem;
+    border-left: 3px solid var(--signal);
+    border-bottom: 3px solid var(--signal);
+    transform: rotate(-45deg);
+  }
+
+  .form-card__title {
+    font-size: 2rem;
+  }
+  .form-note {
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    color: var(--mute);
+  }
+  .form-note strong {
+    color: var(--bone);
+  }
+  .demo-form {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field label {
+    font-weight: 600;
+  }
+  .field input[type="text"],
+  .field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--bone);
+    font: inherit;
+  }
+  .field select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%),
+      linear-gradient(135deg, var(--mute) 50%, transparent 50%);
+    background-position:
+      calc(100% - 20px) 50%,
+      calc(100% - 14px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 2.5rem;
+  }
+  .field input:focus-visible,
+  .field select:focus-visible {
+    outline: 3px solid var(--bone);
+    outline-offset: 1px;
+  }
+  .field input[aria-invalid="true"],
+  .field select[aria-invalid="true"] {
+    border-color: var(--signal);
+  }
+  .field--check {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    column-gap: 0.75rem;
+  }
+  .field--check input {
+    width: 22px;
+    height: 22px;
+    margin: 0.15rem 0 0;
+    accent-color: var(--signal-strong);
+  }
+  .field--check label {
+    font-weight: 400;
+  }
+  .field--check .field__error {
+    grid-column: 1 / -1;
+  }
+  .field__error {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #ff8a85;
+  }
+  .form-submit {
+    justify-self: start;
+  }
+  .form-success {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--signal);
+    background: var(--surface);
+  }
+  .form-success[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .signup {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

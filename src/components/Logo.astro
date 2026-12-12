@@ -1,0 +1,34 @@
+---
+// Wortmarke RINGWERK: Schriftzug + drei Ringseile, die in einem roten Punkt (Rundenglocke) enden.
+interface Props {
+  width?: number;
+  class?: string;
+}
+const { width = 168, class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={width}
+  viewBox="0 0 200 50"
+  role="img"
+  aria-label="RINGWERK"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <text
+    x="0"
+    y="33"
+    textLength="176"
+    lengthAdjust="spacingAndGlyphs"
+    font-family="Anton, Impact, sans-serif"
+    font-size="36"
+    fill="#F2EFE9"
+    letter-spacing="1">RINGWERK</text
+  >
+  <g stroke="#9A9AA1" stroke-width="1.6" stroke-linecap="round">
+    <line x1="1" y1="40" x2="186" y2="40"></line>
+    <line x1="1" y1="44" x2="186" y2="44"></line>
+    <line x1="1" y1="48" x2="186" y2="48"></line>
+  </g>
+  <circle cx="193" cy="44" r="5.5" fill="#E5322D"></circle>
+</svg>

@@ -1,0 +1,94 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Scorecard from "../components/Scorecard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { plans } from "../data/site";
+import headImg from "../assets/images/handschuhe-dunkel.webp";
+
+const title = "Preise Boxen Köln | RINGWERK Boxgym (Beispielprojekt)";
+const description =
+  "Beispielpreise des fiktiven Boxgyms RINGWERK in Köln: Flex ohne Bindung, Jahresmitgliedschaft und Jugendtarif. Alle Preise sind Beispielwerte.";
+
+const notes = [
+  { q: "Probetraining", a: "[Beispiel: kostenlos], einmalig pro Person." },
+  { q: "Kündigung", a: "[Beispiel: Flex und Jugend monatlich, Jahr zum Ende der Laufzeit]." },
+  { q: "Ermäßigung", a: "[Beispiel: für Studierende und Azubis auf Nachfrage]." },
+  { q: "Zahlung", a: "[Beispiel: monatlich per Lastschrift]." },
+];
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    tape="Preise"
+    heading="Preise: Boxen in Köln, klar aufgelistet."
+    lead="Alle Preise sind Beispielwerte. Erst probieren, dann entscheiden."
+    image={headImg}
+    imageAlt="Zwei rote Boxhandschuhe vor dunklem Hintergrund, dahinter eine Kapuze"
+    imagePosition="center 55%"
+  />
+
+  <section class="section" aria-labelledby="tarife-title">
+    <div class="container">
+      <h2 id="tarife-title" class="visually-hidden">Tarife</h2>
+      <div class="grid grid--3">
+        {plans.map((p, i) => <Scorecard plan={p} index={i} />)}
+      </div>
+      <p class="price-note">Alle Preise sind Beispielwerte.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="wissen-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tape">Gut zu wissen</span>
+        <h2 id="wissen-title">Die Details auf einen Blick.</h2>
+      </div>
+      <dl class="notes">
+        {
+          notes.map((n) => (
+            <div>
+              <dt>{n.q}</dt>
+              <dd class="ph">{n.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand heading="Erst testen, dann entscheiden." />
+</Base>
+
+<style>
+  .price-note {
+    margin: 1.5rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+  .notes {
+    margin: 0;
+    max-width: 52rem;
+    border-top: 1px solid var(--line);
+  }
+  .notes div {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .notes dt {
+    font-weight: 600;
+  }
+  .notes dd {
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    .notes div {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+// Platzhalter-Karte für Trainer: bewusst ohne Foto oder Gesicht.
+interface Props {
+  n: number;
+  detailed?: boolean;
+}
+const { n, detailed = false } = Astro.props;
+---
+
+<li class:list={["card", "trainer", { "trainer--detailed": detailed }]}>
+  <div class="trainer__top">
+    <div class="trainer__avatar" aria-hidden="true">
+      <svg viewBox="0 0 80 80" width="80" height="80">
+        <circle cx="40" cy="40" r="38" fill="none" stroke="#2A2A2F" stroke-width="2" stroke-dasharray="4 6"></circle>
+        <g stroke="#9A9AA1" stroke-width="2" stroke-linecap="round">
+          <line x1="20" y1="34" x2="56" y2="34"></line>
+          <line x1="20" y1="42" x2="56" y2="42"></line>
+          <line x1="20" y1="50" x2="56" y2="50"></line>
+        </g>
+        <circle cx="62" cy="42" r="4" fill="#E5322D"></circle>
+      </svg>
+    </div>
+    <div>
+      <p class="trainer__label">Trainer {n}</p>
+      <h3 class="ph">[Name]</h3>
+      <p class="muted ph">[Qualifikation]</p>
+    </div>
+  </div>
+  {
+    detailed && (
+      <dl class="trainer__facts">
+        <div>
+          <dt>Schwerpunkt</dt>
+          <dd class="ph">[z. B. Einsteiger, Jugend]</dd>
+        </div>
+        <div>
+          <dt>Kurse</dt>
+          <dd class="ph">[Kurse laut Trainingsplan]</dd>
+        </div>
+        <div>
+          <dt>Über mich</dt>
+          <dd class="ph">[Zwei Sätze zur Person und zum Trainingsstil]</dd>
+        </div>
+      </dl>
+    )
+  }
+</li>
+
+<style>
+  .trainer {
+    list-style: none;
+  }
+  .trainer__top {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .trainer__avatar {
+    flex: none;
+  }
+  .trainer__label {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  h3 {
+    margin-bottom: 0.25rem;
+  }
+  .trainer__top p:last-child {
+    margin: 0;
+  }
+  .trainer__facts {
+    margin: 1.5rem 0 0;
+    display: grid;
+  }
+  .trainer__facts div {
+    padding-block: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  dd {
+    margin: 0.15rem 0 0;
+  }
+</style>

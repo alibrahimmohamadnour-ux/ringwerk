@@ -1,0 +1,85 @@
+---
+// Abschluss-Aufruf zum Probetraining (auf mehreren Seiten), mit dunklem Hintergrundfoto
+import Photo from "./Photo.astro";
+import ctaImg from "../assets/images/kapuze-handschuh.webp";
+
+interface Props {
+  kicker?: string;
+  heading?: string;
+  text?: string;
+}
+const {
+  kicker = "Runde 1 wartet.",
+  heading = "Komm vorbei und probier es aus.",
+  text = "Ein Termin. Keine Vorkenntnisse. Sportkleidung reicht.",
+} = Astro.props;
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="cta__media" aria-hidden="true">
+    <Photo src={ctaImg} alt="" widths={[480, 800, 1080]} sizes="100vw" position="center 42%" />
+  </div>
+  <div class="container cta__inner">
+    <p class="cta__kicker">{kicker}</p>
+    <h2 id="cta-title">{heading}</h2>
+    <p class="lead cta__text">{text}</p>
+    <a class="btn btn--primary" href="/probetraining">Probetraining buchen</a>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    overflow: hidden;
+    margin-top: var(--section-y);
+    padding-block: clamp(5rem, 11vw, 8rem);
+    background: var(--ink);
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .cta__media {
+    position: absolute;
+    inset: 0;
+  }
+  .cta__media :global(.photo) {
+    height: 100%;
+  }
+  .cta__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 50%, rgba(14, 14, 15, 0.55), rgba(14, 14, 15, 0.85)),
+      linear-gradient(180deg, rgba(14, 14, 15, 0.6), rgba(14, 14, 15, 0.3) 50%, var(--ink));
+  }
+  .cta__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 46rem;
+  }
+  .cta__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone);
+    font-weight: 700;
+  }
+  .cta__kicker::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: var(--signal);
+    vertical-align: middle;
+  }
+  .cta h2 {
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.7);
+  }
+  .cta__text {
+    margin-bottom: 2rem;
+    color: var(--bone);
+  }
+</style>

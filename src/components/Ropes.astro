@@ -1,0 +1,62 @@
+---
+// Trenner zwischen Abschnitten: drei Ringseile mit roter Glocke.
+// Wird gezeichnet (stroke-dashoffset), sobald er ins Bild kommt – siehe scripts/motion.ts.
+---
+
+<div class="ropes container" aria-hidden="true">
+  <svg viewBox="0 0 1000 24" preserveAspectRatio="none">
+    <line x1="0" y1="4" x2="980" y2="4" pathLength="1"></line>
+    <line x1="0" y1="12" x2="980" y2="12" pathLength="1"></line>
+    <line x1="0" y1="20" x2="980" y2="20" pathLength="1"></line>
+  </svg>
+  <span class="ropes__bell"></span>
+</div>
+
+<style>
+  .ropes {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+  }
+  svg {
+    flex: 1;
+    height: 24px;
+    width: 100%;
+  }
+  line {
+    stroke: var(--line);
+    stroke-width: 2;
+  }
+  .ropes__bell {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--signal);
+  }
+
+  /* Zeichnen: nur wenn das Skript die Klasse setzt (also nie bei reduzierter Bewegung) */
+  .ropes:global(.is-drawable) line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.1s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .ropes:global(.is-drawable) line:nth-child(2) {
+    transition-delay: 0.12s;
+  }
+  .ropes:global(.is-drawable) line:nth-child(3) {
+    transition-delay: 0.24s;
+  }
+  .ropes:global(.is-drawable.is-visible) line {
+    stroke-dashoffset: 0;
+  }
+  .ropes:global(.is-drawable) .ropes__bell {
+    transform: scale(0);
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 1s;
+  }
+  .ropes:global(.is-drawable.is-visible) .ropes__bell {
+    transform: scale(1);
+  }
+</style>

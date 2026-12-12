@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import TrainerCard from "../components/TrainerCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+const title = "Trainer Boxen Köln | RINGWERK Boxgym (Beispielprojekt)";
+const description =
+  "Trainer-Team des fiktiven Boxgyms RINGWERK in Köln – Platzhalterseite. Hier stellen sich später die echten Trainer mit Namen und Qualifikation vor.";
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    tape="Trainer-Team (Platzhalter)"
+    heading="Das Trainer-Team bei RINGWERK."
+    lead="Hier stellen sich später die echten Trainer vor – mit Namen, Qualifikation und Kursen."
+  />
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="container">
+      <h2 id="team-title" class="visually-hidden">Trainer</h2>
+      <ul class="grid grid--3 team">
+        {[1, 2, 3].map((n) => <TrainerCard n={n} detailed />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="stil-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tape">So trainieren wir</span>
+        <h2 id="stil-title">Korrigieren statt nur zusehen.</h2>
+      </div>
+      <ul class="grid grid--3 principles">
+        <li class="card">
+          <h3>Erst Technik</h3>
+          <p class="muted">Stand, Deckung und Beinarbeit kommen vor Tempo und Härte.</p>
+        </li>
+        <li class="card">
+          <h3>Kleine Schritte</h3>
+          <p class="muted">Jede Einheit hat ein Thema, das wir Schritt für Schritt aufbauen.</p>
+        </li>
+        <li class="card">
+          <h3>Sparring nur mit Absprache</h3>
+          <p class="muted">Kontakt gibt es erst, wenn Trainer und Teilnehmer bereit sind.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand heading="Lern das Team kennen." text="Im Probetraining siehst du direkt, wie bei uns trainiert wird." />
+</Base>
+
+<style>
+  .team,
+  .principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .principles p {
+    margin: 0;
+  }
+</style>

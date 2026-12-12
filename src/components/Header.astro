@@ -1,0 +1,195 @@
+---
+import Logo from "./Logo.astro";
+import { nav } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="header__logo" href="/" aria-label="RINGWERK – Startseite">
+      <Logo width={150} />
+    </a>
+
+    <nav class="header__nav" id="site-nav" aria-label="Hauptnavigation">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--primary btn--sm" href="/probetraining">Probetraining buchen</a>
+      <button
+        class="header__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="visually-hidden">Menü</span>
+        <span class="header__burger" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".header__toggle");
+  const navEl = document.getElementById("site-nav");
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    navEl?.classList.toggle("is-open", !open);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      toggle.setAttribute("aria-expanded", "false");
+      navEl?.classList.remove("is-open");
+      toggle.focus();
+    }
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(14, 14, 15, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: var(--header-h);
+  }
+  .header__logo {
+    flex: none;
+  }
+  .header__nav {
+    margin-left: auto;
+  }
+  .header__nav ul {
+    display: flex;
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .header__nav a {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--mute);
+    padding-block: 0.4rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .header__nav a:hover,
+  .header__nav a[aria-current="page"] {
+    color: var(--bone);
+    border-color: var(--signal);
+  }
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .header__toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--bone);
+    cursor: pointer;
+    place-items: center;
+  }
+  .header__burger,
+  .header__burger::before,
+  .header__burger::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .header__burger {
+    position: relative;
+  }
+  .header__burger::before,
+  .header__burger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .header__burger::before {
+    top: -6px;
+  }
+  .header__burger::after {
+    top: 6px;
+  }
+  [aria-expanded="true"] .header__burger {
+    background: transparent;
+  }
+  [aria-expanded="true"] .header__burger::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+  [aria-expanded="true"] .header__burger::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (max-width: 1023px) {
+    .header__inner {
+      gap: 0.5rem;
+      justify-content: space-between;
+    }
+    .header__toggle {
+      display: grid;
+    }
+    .header__nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin: 0;
+      background: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    .header__nav.is-open {
+      display: block;
+    }
+    .header__nav ul {
+      flex-direction: column;
+      gap: 0;
+      padding: 0.5rem var(--gutter) 1rem;
+    }
+    .header__nav a {
+      display: block;
+      padding: 0.85rem 0;
+      font-size: 1.125rem;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 420px) {
+    .header__logo :global(svg) {
+      width: 118px;
+    }
+    .header__actions .btn--sm {
+      padding-inline: 0.7rem;
+      font-size: 0.875rem;
+    }
+  }
+</style>

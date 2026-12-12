@@ -1,0 +1,114 @@
+---
+import type { Plan } from "../data/site";
+
+interface Props {
+  plan: Plan;
+  index: number;
+}
+const { plan, index } = Astro.props;
+---
+
+<article class:list={["scorecard", { "scorecard--strong": plan.highlight }]}>
+  <header class="scorecard__head">
+    <span>Scorecard · R{index + 1}</span>
+    <span class="ph-note">Beispiel</span>
+  </header>
+
+  <h3 class="scorecard__name">{plan.name}</h3>
+
+  <p class="scorecard__price">
+    <span class="scorecard__amount">{plan.price}</span>
+    <span class="scorecard__per">/ Monat</span>
+  </p>
+
+  <dl class="scorecard__rows">
+    <div>
+      <dt>Laufzeit</dt>
+      <dd>{plan.term}</dd>
+    </div>
+    <div>
+      <dt>Aufnahme</dt>
+      <dd>{plan.fee}</dd>
+    </div>
+    {
+      plan.features.map((f, i) => (
+        <div>
+          <dt>{i === 0 ? "Inklusive" : ""}</dt>
+          <dd>{f}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</article>
+
+<style>
+  .scorecard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .scorecard--strong {
+    border-top-color: var(--signal);
+  }
+  :global(.section--alt) .scorecard {
+    background: var(--ink);
+  }
+  .scorecard__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mute);
+    padding-bottom: 0.9rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  .scorecard__name {
+    margin: 1.1rem 0 0.25rem;
+  }
+  .scorecard__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+  }
+  .scorecard__amount {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 4rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .scorecard__per {
+    color: var(--mute);
+  }
+  .scorecard__rows {
+    margin: 0;
+    display: grid;
+  }
+  .scorecard__rows div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.75rem;
+    padding-block: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mute);
+    padding-top: 0.2rem;
+  }
+  dd {
+    margin: 0;
+  }
+</style>

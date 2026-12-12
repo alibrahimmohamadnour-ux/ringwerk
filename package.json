@@ -13,9 +13,11 @@
     "share": "SHARE_BUILD=1 astro build --outDir dist-share && node scripts/make-share.mjs"
   },
   "dependencies": {
-    "@astrojs/compiler-binding-wasm32-wasi": "^0.6.0",
     "@fontsource/anton": "^5.3.1",
     "@fontsource/barlow": "^5.3.1",
     "astro": "^7.5.1"
+  },
+  "optionalDependencies": {
+    "@astrojs/compiler-binding-wasm32-wasi": "^0.6.0"
   }
 }

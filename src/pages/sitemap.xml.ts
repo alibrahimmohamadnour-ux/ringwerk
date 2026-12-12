@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 import { pages } from "../data/site";
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL("https://ringwerk.example");
+  const base = site ?? new URL("https://ringwerk.vercel.app");
   const urls = pages
     .map((p) => `  <url><loc>${new URL(p, base).href}</loc></url>`)
     .join("\n");

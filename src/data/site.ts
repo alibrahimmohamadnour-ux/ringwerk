@@ -21,7 +21,7 @@ export const gymSchema = {
   disambiguatingDescription: site.disclaimer,
   description: "Fiktives Boxgym in Köln für Einsteiger und Fortgeschrittene. Alle Angaben sind Platzhalter.",
   sport: "Boxing",
-  url: "https://ringwerk.example/",
+  url: "https://ringwerk.vercel.app/",
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address,

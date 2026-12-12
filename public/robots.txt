@@ -5,4 +5,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ringwerk.example/sitemap.xml
+Sitemap: https://ringwerk.vercel.app/sitemap.xml
